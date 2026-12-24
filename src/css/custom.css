@@ -1,46 +1,380 @@
-.footer {
-  --ifm-footer-background-color: var(--ifm-navbar-background-color);
-  --ifm-footer-link-color: 1;
-  --ifm-footer-title-color: 1;
-}
-
-.footer__links {
-  display: flex !important;
-  justify-content: center !important;
-  gap: 80px;
-  flex-wrap: wrap;
-  padding: 0;
-}
-
-.footer__col {
-  min-width: 150px;
-  text-align: center;
-}
-
-:root {
-  --ifm-color-primary: black;
-  --ifm-color-primary-dark: #29784c;
-  --ifm-color-primary-darker: #277148;
-  --ifm-color-primary-darkest: #205d3b;
-  --ifm-color-primary-light: #33925d;
-  --ifm-color-primary-lighter: #359962;
-  --ifm-color-primary-lightest: #3cad6e;
-  --ifm-code-font-size: 95%;
-  --ifm-link-hover-color: gray;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
-}
-
+/* Design tokens aligned with infishark.com (nano-store). */
+:root,
 [data-theme='dark'] {
-  --ifm-color-primary: #FFF;
-  --ifm-color-primary-dark: #21af90;
-  --ifm-color-primary-darker: #1fa588;
-  --ifm-color-primary-darkest: #1a8870;
-  --ifm-color-primary-light: #29d5b0;
-  --ifm-color-primary-lighter: #32d8b4;
-  --ifm-color-primary-lightest: #4fddbf;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+  --night: #000;
+  --surface: #0b0c0e;
+  --surface-raised: #151619;
+  --foreground: #f9fafb;
+  --secondary: #c4c6ca;
+  --quiet: #a3a6ae;
+  --rule: #ffffff2b;
+  --rule-soft: #ffffff1a;
+  --focus: #e7efff;
+  --action: #f7f8f9;
+  --action-ink: #111215;
+  --action-hover: #dedfe2;
+  --settle: cubic-bezier(0.22, 0.68, 0.18, 1);
+
+  --ifm-color-primary: #f7f8f9;
+  --ifm-color-primary-dark: #dedfe2;
+  --ifm-color-primary-darker: #d4d5d8;
+  --ifm-color-primary-darkest: #c4c6ca;
+  --ifm-color-primary-light: #ffffff;
+  --ifm-color-primary-lighter: #ffffff;
+  --ifm-color-primary-lightest: #ffffff;
+  --ifm-color-content: var(--foreground);
+  --ifm-color-content-secondary: var(--secondary);
+  --ifm-background-color: var(--night);
+  --ifm-background-surface-color: var(--surface);
+  --ifm-navbar-background-color: var(--night);
+  --ifm-navbar-shadow: none;
+  --ifm-navbar-height: 4.75rem;
+  --ifm-navbar-link-color: var(--secondary);
+  --ifm-navbar-link-hover-color: #fff;
+  --ifm-footer-background-color: var(--night);
+  --ifm-footer-color: var(--secondary);
+  --ifm-footer-link-color: var(--secondary);
+  --ifm-footer-title-color: var(--foreground);
+  --ifm-font-family-base: 'IBM Plex Sans', system-ui, sans-serif;
+  --ifm-font-family-monospace: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ifm-font-color-base: var(--foreground);
+  --ifm-font-color-secondary: var(--secondary);
+  --ifm-heading-color: var(--foreground);
+  --ifm-heading-font-weight: 600;
+  --ifm-heading-line-height: 1.08;
+  --ifm-h1-font-size: 2.5rem;
+  --ifm-h2-font-size: 1.75rem;
+  --ifm-line-height-base: 1.55;
+  --ifm-link-color: var(--foreground);
+  --ifm-link-hover-color: #fff;
+  --ifm-link-decoration: none;
+  --ifm-link-hover-decoration: underline;
+  --ifm-code-font-size: 90%;
+  --ifm-code-background: var(--surface-raised);
+  --ifm-pre-background: var(--surface);
+  --ifm-pre-border-radius: 12px;
+  --ifm-global-radius: 12px;
+  --ifm-button-border-radius: 12px;
+  --ifm-button-font-weight: 600;
+  --ifm-hr-background-color: var(--rule);
+  --ifm-toc-border-color: var(--rule);
+  --ifm-table-border-color: var(--rule);
+  --ifm-table-stripe-background: #ffffff08;
+  --ifm-blockquote-border-color: var(--rule);
+  --ifm-color-emphasis-0: var(--night);
+  --ifm-color-emphasis-100: #0b0c0e;
+  --ifm-color-emphasis-200: #ffffff1a;
+  --ifm-color-emphasis-300: #ffffff2b;
+  --ifm-color-emphasis-400: #ffffff40;
+  --ifm-color-emphasis-500: var(--quiet);
+  --ifm-color-emphasis-600: var(--secondary);
+  --ifm-color-emphasis-700: #dedfe2;
+  --ifm-color-emphasis-800: var(--foreground);
+  --ifm-color-emphasis-900: #fff;
+  --ifm-color-emphasis-1000: #fff;
+  --ifm-hover-overlay: #ffffff0d;
+  --ifm-menu-color: var(--secondary);
+  --ifm-menu-color-active: #fff;
+  --ifm-menu-color-background-active: #ffffff0d;
+  --ifm-menu-color-background-hover: #ffffff0a;
+  --ifm-breadcrumb-separator-filter: invert(80%);
+  --ifm-card-background-color: var(--surface);
+  --ifm-alert-background-color: var(--surface);
+  --ifm-alert-border-color: var(--rule);
+  --ifm-alert-color: var(--foreground);
+  --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.08);
+  --ifm-global-shadow-lw: none;
+  --ifm-global-shadow-md: none;
+  --ifm-global-shadow-tl: none;
+  --link-underline-color: rgba(255, 255, 255, 0.35);
 }
 
+html {
+  background: var(--night);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--night);
+  color: var(--foreground);
+  font-family: var(--ifm-font-family-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #cedcf4;
+  color: #000;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+
+/* Navbar: black bar, hairline, uppercase store nav */
+.navbar {
+  border-bottom: 1px solid var(--rule-soft);
+  padding: 0.65rem 1.25rem;
+  background: var(--night);
+}
+
+.navbar__brand {
+  margin-right: 1.5rem;
+}
+
+.navbar__logo {
+  height: 2.2rem;
+  margin-right: 0;
+}
+
+.navbar__title {
+  display: none;
+}
+
+.navbar__link {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+
+.navbar__link:hover,
+.navbar__link--active {
+  color: #fff;
+}
+
+.navbar__link--active {
+  text-decoration: underline;
+  text-underline-offset: 7px;
+}
+
+.navbar-sidebar {
+  background: var(--night);
+}
+
+.navbar-sidebar__brand {
+  background: var(--night);
+  border-bottom: 1px solid var(--rule-soft);
+  box-shadow: none;
+}
+
+.navbar-sidebar__item,
+.menu {
+  background: transparent;
+}
+
+.iconExternalLink {
+  display: none;
+}
+
+/* Docs layout */
+.theme-doc-sidebar-container {
+  border-right: 1px solid var(--rule-soft) !important;
+  background: var(--night);
+}
+
+.theme-doc-sidebar-menu {
+  padding-top: 0.75rem;
+}
+
+.menu__link {
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.menu__link--active:not(.menu__link--sublist) {
+  font-weight: 600;
+}
+
+.breadcrumbs__link {
+  background: transparent;
+  color: var(--quiet);
+  font-size: 0.875rem;
+}
+
+.breadcrumbs__item--active .breadcrumbs__link {
+  background: transparent;
+  color: var(--secondary);
+}
+
+.table-of-contents__link {
+  color: var(--quiet);
+  font-size: 0.875rem;
+}
+
+.table-of-contents__link--active,
+.table-of-contents__link:hover {
+  color: #fff;
+}
+
+.theme-doc-markdown {
+  color: var(--secondary);
+}
+
+.theme-doc-markdown h1,
+.theme-doc-markdown h2,
+.theme-doc-markdown h3,
+.theme-doc-markdown h4,
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+  color: var(--foreground);
+}
+
+.theme-doc-markdown h1 {
+  letter-spacing: -0.04em;
+}
+
+.markdown p,
+.markdown li {
+  color: var(--secondary);
+}
+
+.markdown strong,
+.theme-doc-markdown strong {
+  color: var(--foreground);
+}
+
+.markdown a,
+article a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline-color);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s ease;
+}
+
+.markdown a:hover,
+article a:hover {
+  text-decoration-color: currentColor;
+}
+
+.markdown a.card,
+.markdown a.button,
+article a.card,
+article a.button,
+.footer a,
+.navbar a,
+.pagination-nav a,
+.theme-edit-this-page,
+.hash-link {
+  text-decoration: none;
+}
+
+.theme-code-block,
+pre,
+.prism-code {
+  border: 1px solid var(--rule-soft);
+  background: var(--surface) !important;
+}
+
+code {
+  border: 1px solid var(--rule-soft);
+  border-radius: 6px;
+  color: var(--foreground);
+}
+
+.theme-code-block code,
+pre code {
+  border: 0;
+}
+
+table {
+  display: table;
+  width: 100%;
+}
+
+table thead tr,
+table tr {
+  border-bottom: 1px solid var(--rule);
+  background: transparent;
+}
+
+table th {
+  color: var(--quiet);
+  font-weight: 500;
+}
+
+/* Neutral callouts instead of the default teal Infima alerts */
+.alert {
+  --ifm-alert-background-color: var(--surface);
+  --ifm-alert-border-color: var(--rule);
+  --ifm-alert-foreground-color: var(--foreground);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--secondary);
+  border-radius: 12px;
+  box-shadow: none;
+  color: var(--secondary);
+}
+
+.alert--info,
+.alert--success,
+.alert--warning,
+.alert--danger,
+.alert--secondary {
+  --ifm-alert-background-color: var(--surface);
+  --ifm-alert-border-color: var(--rule);
+  background: var(--surface);
+  color: var(--secondary);
+}
+
+.alert__heading {
+  color: var(--foreground);
+  letter-spacing: 0.04em;
+}
+
+.tabs {
+  border-bottom: 1px solid var(--rule);
+}
+
+.tabs__item {
+  color: var(--quiet);
+  border-radius: 0;
+  font-weight: 500;
+}
+
+.tabs__item--active {
+  border-bottom-color: #fff;
+  color: #fff;
+}
+
+.pagination-nav__link {
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: transparent;
+}
+
+.pagination-nav__link:hover {
+  border-color: #ffffff55;
+}
+
+.pagination-nav__sublabel {
+  color: var(--quiet);
+}
+
+.theme-edit-this-page {
+  color: var(--quiet);
+}
+
+.theme-back-to-top-button {
+  background: var(--action);
+  color: var(--action-ink);
+}
+
+/* Numbered setup steps */
 .step-list {
   counter-reset: step;
   margin-left: 0;
@@ -54,7 +388,7 @@
   position: relative;
   padding-left: 2.5rem;
   margin-bottom: 1rem;
-  color: var(--ifm-font-color-base);
+  color: var(--secondary);
 }
 
 .step-list li::before {
@@ -62,73 +396,91 @@
   position: absolute;
   top: 0;
   left: 0;
-  background-color: #3c3d41;
-  color: #fff;
+  background-color: transparent;
+  color: var(--foreground);
   width: 1.8rem;
   height: 1.8rem;
+  border: 1px solid var(--rule);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: bold;
-  font-size: 0.9rem;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  font-weight: 600;
+  font-size: 0.85rem;
 }
 
 .step-list li:not(:last-child)::after {
-  content: "";
+  content: '';
   position: absolute;
   left: 0.85rem;
   top: 1.8rem;
-  width: 2px;
+  width: 1px;
   height: calc(100% - 1.8rem);
-  background: #3c3d41;
-  opacity: 0.5;
+  background: var(--rule);
 }
 
-[data-theme='light'] .step-list li::before {
-  background-color: #f0f0f0;
-  color: #111;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+/* Footer */
+.footer {
+  --ifm-footer-background-color: var(--night);
+  --ifm-footer-link-color: var(--secondary);
+  --ifm-footer-title-color: var(--foreground);
+  background: var(--night);
+  border-top: 1px solid var(--rule-soft);
+  padding-top: 2.75rem;
 }
 
-[data-theme='light'] .step-list li:not(:last-child)::after {
-  background: #ddd;
-  opacity: 1;
+.footer__logo {
+  max-width: 36px;
 }
 
-/* Content links: keep body-text color but add a subtle underline so
-   links are identifiable without hovering. Intensifies on hover. */
-:root {
-  --link-underline-color: rgba(0, 0, 0, 0.4);
+.footer__title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--quiet);
 }
 
-[data-theme='dark'] {
-  --link-underline-color: rgba(255, 255, 255, 0.5);
+.footer__link-item {
+  color: var(--secondary);
+  font-size: 0.9375rem;
 }
 
-.markdown a,
-article a {
+.footer__link-item:hover {
+  color: #fff;
   text-decoration: underline;
-  text-decoration-color: var(--link-underline-color);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-  transition: text-decoration-color 0.15s ease;
+  text-underline-offset: 4px;
 }
 
-.markdown a:hover,
-article a:hover {
-  text-decoration-color: currentColor;
+.footer__copyright {
+  color: var(--quiet);
+  font-size: 0.875rem;
+  margin-top: 1.5rem;
 }
 
-/* Don't underline the link cards and button-shaped links on the
-   homepage or footer, they already look clickable. */
-.markdown a.card,
-.markdown a.button,
-article a.card,
-article a.button,
-article a[class*="linkCard"],
-article a[class*="docButton"],
-.footer a {
-  text-decoration: none;
+.button {
+  border-radius: 12px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.button--primary {
+  background: var(--action);
+  color: var(--action-ink);
+  border: 0;
+}
+
+.button--primary:hover {
+  background: var(--action-hover);
+  color: var(--action-ink);
+}
+
+@media (max-width: 996px) {
+  .navbar {
+    padding: 0.4rem 0.75rem;
+  }
+
+  .navbar__logo {
+    height: 2rem;
+  }
 }
