@@ -84,7 +84,7 @@
   --ifm-background-surface-color: var(--surface);
   --ifm-navbar-background-color: var(--night);
   --ifm-navbar-shadow: none;
-  --ifm-navbar-height: 4.75rem;
+  --ifm-navbar-height: 76px;
   --ifm-navbar-link-color: var(--secondary);
   --ifm-navbar-link-hover-color: #fff;
   --ifm-footer-background-color: var(--night);
@@ -180,16 +180,16 @@ h6 {
 /* Navbar: black bar, hairline, uppercase store nav */
 .navbar {
   border-bottom: 1px solid var(--rule-soft);
-  padding: 0.65rem 1.25rem;
+  padding: 12px 20px;
   background: var(--night);
 }
 
 .navbar__brand {
-  margin-right: 1.5rem;
+  margin-right: 24px;
 }
 
 .navbar__logo {
-  height: 2.5rem;
+  height: 40px;
   margin-right: 0;
 }
 
@@ -198,7 +198,7 @@ h6 {
 }
 
 .navbar__link {
-  font-size: 0.9375rem;
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.025em;
   text-transform: uppercase;
@@ -235,7 +235,7 @@ h6 {
 }
 
 .navbar-sidebar__items > .navbar-sidebar__item:first-child .menu__link {
-  font-size: 0.95rem;
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.025em;
   text-transform: uppercase;
@@ -267,12 +267,12 @@ button.clean-btn.theme-doc-toc-mobile {
 }
 
 .theme-doc-sidebar-menu {
-  padding-top: 0.75rem;
+  padding-top: 12px;
 }
 
 .menu__link {
   border-radius: 8px;
-  font-size: 0.95rem;
+  font-size: 15px;
   font-weight: 500;
 }
 
@@ -283,7 +283,7 @@ button.clean-btn.theme-doc-toc-mobile {
 .breadcrumbs__link {
   background: transparent;
   color: var(--quiet);
-  font-size: 0.875rem;
+  font-size: 14px;
 }
 
 .breadcrumbs__item--active .breadcrumbs__link {
@@ -293,7 +293,7 @@ button.clean-btn.theme-doc-toc-mobile {
 
 .table-of-contents__link {
   color: var(--quiet);
-  font-size: 0.875rem;
+  font-size: 14px;
 }
 
 .table-of-contents__link--active,
@@ -414,9 +414,13 @@ table th {
   color: var(--secondary);
 }
 
-.alert__heading {
+.alert .alert__heading,
+.theme-admonition [class*='admonitionHeading'],
+.alert [class*='admonitionHeading'] {
   color: var(--foreground);
-  letter-spacing: 0.04em;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .tabs {
@@ -469,8 +473,8 @@ table th {
 .step-list li {
   counter-increment: step;
   position: relative;
-  padding-left: 2.5rem;
-  margin-bottom: 1rem;
+  padding-left: 40px;
+  margin-bottom: 16px;
   color: var(--secondary);
 }
 
@@ -481,24 +485,24 @@ table th {
   left: 0;
   background-color: transparent;
   color: var(--foreground);
-  width: 1.8rem;
-  height: 1.8rem;
+  width: 28px;
+  height: 28px;
   border: 1px solid var(--rule);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 600;
-  font-size: 0.85rem;
+  font-weight: 500;
+  font-size: 12px;
 }
 
 .step-list li:not(:last-child)::after {
   content: '';
   position: absolute;
-  left: 0.85rem;
-  top: 1.8rem;
+  left: 14px;
+  top: 28px;
   width: 1px;
-  height: calc(100% - 1.8rem);
+  height: calc(100% - 28px);
   background: var(--rule);
 }
 
@@ -509,24 +513,32 @@ table th {
   --ifm-footer-title-color: var(--foreground);
   background: var(--night);
   border-top: 1px solid var(--rule-soft);
-  padding-top: 2.75rem;
+  padding-top: 44px;
+}
+
+.footer__bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
 }
 
 .footer__logo {
   max-width: 36px;
+  margin: 0 0 12px;
 }
 
 .footer__title {
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--quiet);
 }
 
 .footer__link-item {
   color: var(--secondary);
-  font-size: 0.9375rem;
+  font-size: 15px;
 }
 
 .footer__link-item:hover {
@@ -537,8 +549,8 @@ table th {
 
 .footer__copyright {
   color: var(--quiet);
-  font-size: 0.875rem;
-  margin-top: 1.5rem;
+  font-size: 14px;
+  margin-top: 16px;
 }
 
 .footer [class*='iconExternalLink'] {
@@ -564,10 +576,10 @@ table th {
 
 @media (max-width: 996px) {
   .navbar {
-    padding: 0.4rem 0.75rem;
+    padding: 8px 12px;
   }
 
   .navbar__logo {
-    height: 2rem;
+    height: 32px;
   }
 }
