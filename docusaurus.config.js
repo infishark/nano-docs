@@ -26,6 +26,31 @@ const config = {
     locales: ['en'],
   },
 
+  headTags: [
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'preconnect',
+        href: 'https://fonts.googleapis.com',
+      },
+    },
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'preconnect',
+        href: 'https://fonts.gstatic.com',
+        crossorigin: 'anonymous',
+      },
+    },
+  ],
+
+  stylesheets: [
+    {
+      href: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap',
+      type: 'text/css',
+    },
+  ],
+
   presets: [
     [
       'classic',
@@ -67,16 +92,60 @@ const config = {
         respectPrefersColorScheme: false,
       },
       navbar: {
-        title: 'InfiShark Tech - Docs',
+        title: '',
         logo: {
-          alt: 'InfiShark Logo',
+          alt: 'InfiShark',
           src: 'img/logo.svg',
         },
-        items: [],
+        items: [
+          {
+            href: 'https://infishark.com',
+            label: 'Home',
+            position: 'left',
+          },
+          {
+            href: 'https://infishark.com/collections/all',
+            label: 'Products',
+            position: 'left',
+          },
+          {
+            href: 'https://infishark.com/blogs/news',
+            label: 'News',
+            position: 'left',
+          },
+          {
+            href: 'https://infishark.com/pages/media',
+            label: 'Videos',
+            position: 'left',
+          },
+          {
+            href: 'https://infishark.com/pages/contact',
+            label: 'Contact',
+            position: 'left',
+          },
+          {
+            to: '/',
+            label: 'Docs',
+            position: 'left',
+            activeBaseRegex: '^/$|^/docs',
+          },
+          {
+            href: 'https://infishark.com/pages/resources',
+            label: 'Resources',
+            position: 'left',
+          },
+        ],
       },
 
       footer: {
         style: 'dark',
+        logo: {
+          alt: 'InfiShark',
+          src: 'img/logo.svg',
+          href: 'https://infishark.com',
+          width: 36,
+          height: 36,
+        },
         links: [
           {
             title: 'Company',
@@ -108,12 +177,12 @@ const config = {
             ],
           },
         ],
-        copyright: `© ${new Date().getFullYear()} InfiShark Technologies Inc. All rights reserved.`,
+        copyright: `Copyright ${new Date().getFullYear()} InfiShark`,
       },
 
       prism: {
-        theme: prismThemes.github,
-        darkTheme: prismThemes.dracula,
+        theme: prismThemes.vsDark,
+        darkTheme: prismThemes.vsDark,
       },
     }),
 };
