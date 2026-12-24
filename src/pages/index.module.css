@@ -4,24 +4,24 @@
 }
 
 .hero {
-  width: min(1240px, 100% - clamp(25px, 6vw, 88px) * 2);
+  width: min(1240px, 100% - clamp(24px, 6vw, 88px) * 2);
   margin: 0 auto;
-  padding: clamp(4.5rem, 10vw, 8rem) 0 clamp(3rem, 6vw, 5rem);
+  padding: 72px 0 48px;
 }
 
 .kicker {
-  margin: 0 0 1rem;
+  margin: 0 0 16px;
   color: #a3a6ae;
-  font-size: 0.95rem;
+  font-size: 14px;
   font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .heroTitle {
   margin: 0;
   color: #f9fafb;
-  font-size: clamp(3.2rem, 7vw, 5.6rem);
+  font-size: clamp(48px, 7vw, 88px);
   font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 1.05;
@@ -32,32 +32,32 @@
 }
 
 .heroSubtitle {
-  max-width: 38rem;
-  margin: 1.15rem 0 0;
+  max-width: 608px;
+  margin: 16px 0 0;
   color: #c4c6ca;
-  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+  font-size: 20px;
   line-height: 1.45;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1.5rem;
-  margin-top: 2rem;
+  gap: 24px;
+  margin-top: 32px;
 }
 
 .primaryButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 50px;
-  padding: 0.7rem 1.6rem;
+  min-height: 48px;
+  padding: 12px 24px;
   border-radius: 12px;
   background: #f7f8f9;
   color: #111215;
-  font-size: 1.05rem;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.02em;
   text-decoration: none;
@@ -75,7 +75,7 @@
   align-items: center;
   min-height: 44px;
   color: #f9fafb;
-  font-size: 1.05rem;
+  font-size: 16px;
   text-decoration: none;
 }
 
@@ -86,42 +86,42 @@
 }
 
 .topics {
-  width: min(1240px, 100% - clamp(25px, 6vw, 88px) * 2);
+  width: min(1240px, 100% - clamp(24px, 6vw, 88px) * 2);
   margin: 0 auto;
-  padding: 0 0 clamp(3.5rem, 7vw, 5.5rem);
+  padding: 0 0 56px;
   border-top: 1px solid #ffffff2b;
 }
 
 .topicsHeader {
-  padding: clamp(2.5rem, 5vw, 3.75rem) 0 1.75rem;
+  padding: 40px 0 24px;
 }
 
 .topicsHeader h2 {
   margin: 0;
   color: #f9fafb;
-  font-size: clamp(2rem, 3.4vw, 2.8rem);
+  font-size: clamp(32px, 3.4vw, 44px);
   font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 1.08;
 }
 
 .topicsHeader p {
-  margin: 0.7rem 0 0;
+  margin: 12px 0 0;
   color: #c4c6ca;
-  font-size: 1.05rem;
+  font-size: 16px;
 }
 
 .quickLinks {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 0.85rem;
+  gap: 12px;
 }
 
 .linkCard {
   display: flex;
   flex-direction: column;
   min-height: 168px;
-  padding: 1.2rem 1.25rem 1.3rem;
+  padding: 20px;
   border: 1px solid #ffffff2b;
   border-radius: 12px;
   background: transparent;
@@ -137,52 +137,35 @@
   text-decoration: none;
 }
 
-.cardHeader {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.55rem;
-}
-
 .cardTitle {
-  margin: 0;
+  margin: 0 0 8px;
   color: #f9fafb;
-  font-size: 1.15rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0;
 }
 
 .cardDesc {
   flex-grow: 1;
   margin: 0;
   color: #c4c6ca;
-  font-size: 0.95rem;
+  font-size: 15px;
   line-height: 1.45;
-}
-
-.cardArrow {
-  color: #a3a6ae;
-  font-size: 1rem;
-}
-
-.linkCard:hover .cardArrow {
-  color: #fff;
 }
 
 .elsewhere {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.5rem 2rem;
-  width: min(1240px, 100% - clamp(25px, 6vw, 88px) * 2);
+  gap: 24px 32px;
+  width: min(1240px, 100% - clamp(24px, 6vw, 88px) * 2);
   margin: 0 auto;
-  padding: 1.75rem 0 3.5rem;
+  padding: 28px 0 56px;
   border-top: 1px solid #ffffff2b;
 }
 
 .elsewhereLink {
   color: #c4c6ca;
-  font-size: 0.98rem;
+  font-size: 16px;
   text-decoration: none;
 }
 
@@ -194,7 +177,11 @@
 
 @media (max-width: 640px) {
   .hero {
-    padding-top: 3.25rem;
+    padding-top: 52px;
+  }
+
+  .heroSubtitle {
+    font-size: 18px;
   }
 
   .actions {
