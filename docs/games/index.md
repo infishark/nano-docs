@@ -3,49 +3,15 @@ title: Games
 sidebar_position: 1
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+The Nano includes six built-in games. Open them from **Games** on the main menu.
 
-Your BLEShark Nano includes built-in games for quick, casual fun - great for passing time!
+- **Flappy**: tap **[S]** to flap through gaps between pipes. The pace increases as you go.
+- **Invaders**: use **[L]** and **[R]** to move and shoot. Clear waves of aliens before they land.
+- **Pong**: play against the built-in opponent. Choose difficulty at the start with **[L]** (easy), **[S]** (medium), or **[R]** (hard).
+- **Breakout**: move the paddle with **[L]** and **[R]** and clear the brick rows.
+- **T-Rex**: jump over obstacles as the runner speeds up.
+- **Racing**: dodge traffic. Use **[R]** to accelerate and **[L]** or **[S]** to steer.
 
-### Games on the BLEShark Nano
+### Leaving a game
 
-<Tabs>
-  <TabItem value="flappy" label="Flappy Bird">
-Tap <strong>[S]</strong> to flap. Avoid pipes and don't crash! It starts easy, then ramps up fast. Great for testing reflexes or killing five minutes.
-  </TabItem>
-
-  <TabItem value="invaders" label="Invaders">
-Use <strong>[L]</strong> and <strong>[R]</strong> to move and shoot. Clear waves of aliens before they reach you. Gets faster the longer you survive.
-  </TabItem>
-
-  <TabItem value="pong" label="Pong w/AI">
-Classic paddle vs AI. Just keep the ball in play. Great for zoning out or proving you still have fast thumbs.
-  </TabItem>
-
-  <TabItem value="breakout" label="Breakout">
-Break bricks with a bouncing ball. Move with <strong>[L]</strong> and <strong>[R]</strong>. Don’t miss, or you lose a life.
-  </TabItem>
-
-  <TabItem value="trex" label="T-Rex Runner">
-Jump over cacti and stay alive as the game speeds up. It's the Chrome offline game, but now it's portable.
-  </TabItem>
-
-  <TabItem value="racing" label="Racing">
-React fast and dodge obstacles. No brakes, no mercy. **Use [R] to accelerate & [L] and [S] to turn.**
-  </TabItem>
-</Tabs>
-
-### How to Exit a Game
-
-Hold down the <strong>[S]</strong> button for two seconds to return to the games menu.
-
-### More Games Coming Soon
-
-We’re working on:
-
-- Multiplayer support  
-- Challenge levels  
-- Community-made games  
-
-Stay updated via OTA or [Discord](https://infishark.com/discord).
+Hold **[S]** to return to the Games menu. When a game ends, **[S]** restarts it.

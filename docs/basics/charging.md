@@ -2,25 +2,18 @@
 title: Charging
 ---
 
-Charging the BLEShark Nano is simple, but there are a few things to know to make sure it works as expected.
-
-### Basic Charging Steps
+The Nano charges over USB-C while the side switch is set to **ON**. It will not charge with the switch off.
 
 <ul className="step-list">
-  <li>Set the side switch to <strong>ON</strong> before plugging in. The device will not charge if it's OFF.</li>
-  <li>Connect a USB-C cable to the port on the BLEShark Nano.</li>
-  <li>Look for the red LED indicator next to the USB port to confirm charging.</li>
+  <li>Flip the side power switch to <strong>ON</strong>.</li>
+  <li>Connect a USB-C cable to the port next to the switch.</li>
+  <li>Check the LED beside the port for charging status.</li>
 </ul>
 
-### What the Red LED Means
+### LED status
 
-- <strong>Solid Red</strong> - Charging is active.  
-- <strong>No Light (while plugged in, switch ON)</strong> - Charging is complete.  
-- <strong>Dim or Flickering</strong> - Most likely, the switch is not flipped to ON. If it is, check for a loose cable or weak power source.
+- Solid red: charging.
+- LED off while plugged in with the switch on: fully charged.
+- Dim red or flickering: the switch is likely off, the cable is loose, or the power source is weak.
 
-:::tip[Tips and Troubleshooting]
-- Use a good quality USB-C cable and a stable 5V adapter.  
-- Avoid charging through old laptops or underpowered USB ports.  
-- If the device doesn't turn on after charging, try another cable or port.  
-- Do not charge near water or in very hot environments.
-:::
+Use a USB-C data cable with a stable 5 V adapter. Old laptop ports and underpowered chargers can drop the charge rate or fail to start charging. If the Nano does not power on after charging, try another cable and port. Keep the device away from water and high heat while charging.

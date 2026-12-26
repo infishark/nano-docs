@@ -1,49 +1,36 @@
 ---
 title: Scroller
+sidebar_position: 3
 ---
 
-The **Scroller App** lets you control your phone semi-hands-free - no touching the screen!  
-Scroll, like, and pause videos with just a tap of a button on your BLEShark Nano.  
-This is perfect for:
-- Eating while watching
-- Remote control from across the room
-### How to Use
+Scroller controls short-video apps on a paired phone without touching the screen. Open it from **Apps -> Scroller**. The app advertises as **Scroller** and registers as a Bluetooth mouse.
 
-To get started:
+### Connecting and controls
 
 <ol className="step-list">
-  <li>Navigate to the <strong>Apps</strong> menu on your BLEShark Nano.</li>
-  <li>Select <strong>Scroller</strong>.</li>
-  <li>On your phone, pair with the BLEShark Nano - the device name is shown on its screen.</li>
+  <li>Open <strong>Apps -> Scroller</strong>.</li>
+  <li>Pair the <strong>Scroller</strong> device on your phone.</li>
 </ol>
 
-Here’s how each button works:
+| Button | Action |
+| --- | --- |
+| [L] / [R] | Scroll up / down |
+| [S] | Click (pause or play) |
 
-| Button         | Action                |
-|----------------|------------------------|
-| [L] / [R] | Scroll up / down        |
-| [S]               | Pause / Unpause         |
-| [S] (Double Click) | Like the current video  |
-
-The main Scroller screen also shows the hint <em>"Hold S+R to modify cursor"</em>, which switches the device into Modify Mode (see below).
+The main screen shows the hint "Hold S+R to modify cursor", which opens Modify Mode.
 
 ### Modify Mode
 
-Modify Mode turns the Scroller into a rough cursor pad. It's useful when you need to nudge the pointer on your phone, for example to tap a button or close a popup, without switching apps or picking up the device.
+Modify Mode turns the Scroller into a rough cursor pad for tapping buttons or closing popups without switching apps.
 
-To enter Modify Mode, hold <strong>[S]</strong> and <strong>[R]</strong> together for about half a second from the main Scroller screen. The screen switches to a page titled <strong>Modify Mode</strong>.
-
-While in Modify Mode:
+Hold **[S]** and **[R]** together for about half a second from the main Scroller screen. The page title switches to **Modify Mode**.
 
 | Button | Action |
-|--------|--------|
+| --- | --- |
 | [L] | Move cursor up and to the left |
 | [R] | Move cursor down and to the right |
-| [S] | Exit back to the normal scroll screen |
+| [S] | Return to the scroll screen |
 
-Modify Mode is the fastest way to dismiss a popup or reposition the pointer mid-scroll without leaving the Scroller app.
-
-:::caution[Heads-up!]
-If you’ve previously paired your BLEShark Nano using the **Bad-BT** app, you may need to **unpair it first**.  
-That mode registers the device as a keyboard instead of a mouse, which disables scrolling functions.
+:::caution[Unpair other HID modes first]
+If you previously paired the Nano as a keyboard with **Bad-BT** or **Mini Keypad**, unpair it before using Scroller. Those modes register as a keyboard and prevent mouse scrolling.
 :::

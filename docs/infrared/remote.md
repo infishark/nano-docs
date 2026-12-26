@@ -1,40 +1,26 @@
 ---
 title: Remote
+sidebar_position: 2
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+The IR Remote app controls devices using commands you have already learned. Rather than scrolling through a menu for every button, it maps the ten button gestures to commands in a remote slot. Open it from **Infrared -> Remote** or from an IR remote pin on the Home screen.
 
-The **IR Remote** app provides a faster way to control TVs, AC units, and other devices using infrared commands you’ve already recorded. Instead of selecting each command manually, you trigger them instantly using button shortcuts. This makes it much faster and more convenient than using the traditional **Transmit** app.
+### Using the Remote
 
-### How to Use the IR Remote App
-
-<Tabs>
-  <TabItem value="shortcuts" label="Using Shortcuts">
 <ul className="step-list">
-  <li>Open the <strong>IR Remote</strong> app from the main menu.</li>
-  <li>Aim the BLEShark Nano at your target device.</li>
-  <li>Press a button combination (like <strong>[L]</strong>, <strong>[R]</strong>, or <strong>[S]</strong>) to send a shortcut command.</li>
-  <li>Each combo triggers an IR signal immediately.</li>
+  <li>Open <strong>Infrared -> Remote</strong> and pick one of the five remote slots.</li>
+  <li>Aim the Nano at the target device.</li>
+  <li>Use a gesture such as [L], [R], [S], or a double-tap or hold to send that command immediately.</li>
 </ul>
-  </TabItem>
 
-  <TabItem value="reference" label="Shortcut Reference">
-<ul className="step-list">
-  <li>Hold <strong>[S] + [R]</strong> inside the IR Remote app to view your shortcut list on the device.</li>
-  <li>Press <strong>[S]</strong> to close the guide and return to the app.</li>
-  <li>You can also view the shortcut layout online in the <a href="/docs/Misc/Shortcut%20Guide">Shortcut Guide</a>.</li>
-</ul>
-  </TabItem>
-</Tabs>
+Hold **[S] + [R]** inside the Remote app to view the gesture mapping on screen. The full ten-gesture layout is listed in the [Shortcut Guide](/docs/misc/shortcut-guide).
 
-### Tips for Best Results
+For room-level grouping, Bluetooth TV keys, and multi-step scenes, see [Rooms](/docs/infrared/rooms).
 
-- Aim the BLEShark Nano directly at the target device’s IR sensor.  
-- Make sure you’ve already saved commands using the **Receive** app.  
-- IR signals work best indoors. Avoid strong light, sunlight, or reflective surfaces.
+### Tips
 
-:::warning[Missing Commands?]
-If a shortcut does nothing, it's likely that no IR signal was recorded for that combination.  
-Open the **Receive** app to capture it, then try again in IR Remote.
-:::
+- Point the Nano directly at the device's IR sensor.
+- Record the buttons first with [Learn](/docs/infrared/receive), or upload an `.ir` file through [Config -> Transfer](/docs/settings).
+- Bright light and reflective surfaces reduce range.
+
+If a gesture does nothing, its slot has no learned command yet. Record one with Learn and try again.
