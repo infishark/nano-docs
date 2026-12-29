@@ -5,9 +5,7 @@ sidebar_position: 3
 
 # Quick start
 
-Five minutes from plug-in to first useful commands.
-
-If you have not installed the CLI yet:
+Install the CLI first if needed:
 
 ```sh
 # Linux / macOS
@@ -19,9 +17,9 @@ curl -fsSL https://cdn.infishark.com/install.sh | sh
 irm https://cdn.infishark.com/install.ps1 | iex
 ```
 
-Details: [Install](./install.md).
+See [Install](./install.md) for details.
 
-## 1. Plug in and find the device
+## 1. Plug in and identify the Nano
 
 ```sh
 infishark ports
@@ -40,9 +38,9 @@ infishark ble list
 infishark ble show 1         # detail for row # from last scan
 ```
 
-Add `--json` when scripting.
+Add `--json` for scripting.
 
-## 3. Capture a handshake (host files)
+## 3. Capture a handshake
 
 ```bash
 infishark wifi handshake --ssid "YourLabAP"
@@ -52,13 +50,13 @@ infishark wifi handshake --ssid "YourLabAP"
 infishark wifi handshake --ssid "YourLabAP" --crack --wordlist /path/to/list.txt
 ```
 
-## 4. Monitor into Wireshark (Linux example)
+## 4. Stream monitor data into Wireshark
 
 ```bash
 # Channel-locked sniff
 infishark wifi monitor --channel 6 | wireshark -k -i -
 
-# Or join a network first, then sniffer on that BSS channel
+# Join a network first, then capture on that BSS channel
 infishark wifi monitor --ssid "YourLabAP" --pass 'secret' --out bss.pcap
 ```
 
@@ -69,7 +67,7 @@ mkdir -p ./pages && echo '<html><body>hello</body></html>' > ./pages/index.html
 infishark wifi portal --dir ./pages --ssid LabPortal --random-mac
 ```
 
-Connect a phone to `LabPortal` and open a captive page. The CLI prints request metadata (including User-Agent) and streams HTML from your disk.
+Connect a phone to `LabPortal` and open a page. The CLI prints request metadata and streams HTML from disk.
 
 ## 6. BLE GATT peek
 
@@ -80,15 +78,25 @@ infishark ble gatt read <uuid>
 infishark ble gatt write <uuid> deadbeef
 ```
 
-## 7. Files
+## 7. MITM sessions (Wi-Fi and BLE)
+
+```bash
+# Route clients through a SoftAP, log DNS, and save routed IP traffic to PCAP
+infishark wifi mitm LabGuest --upstream-index 0 --dns-log
+
+# Clone a BLE peripheral, relay ATT traffic, and write an HCI PCAP
+infishark ble mitm 1 --pcap lab.pcap
+```
+
+## 8. Files
 
 ```bash
 infishark files ls
 infishark files pull hs_something.pcap --out ./hs.pcap
 ```
 
-## When you are done
+## Stopping a session
 
-Long-running tools stop with **Ctrl-C** and send a device-side stop where applicable. You can also run other commands after the session ends; the OLED returns to normal menus when the host releases the task.
+Long-running tools stop with **Ctrl-C** and send a device-side stop where needed. The OLED returns to its normal menus when the host releases the task.
 
-Continue with [Wi-Fi](./wifi.md), [BLE](./ble.md), [Portal](./portal.md), [IR](./ir.md), or [Files](./files.md).
+Continue with [Wi-Fi](./wifi.md), [BLE](./ble.md), [Portal](./portal.md), [IR](./ir.md), [Files](./files.md), [Firmware](./flash.md), or [CTF](./ctf.md).

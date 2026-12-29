@@ -1,53 +1,23 @@
 ---
-title: Receive
+title: Learn (Receive)
+sidebar_position: 3
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+The Learn app records infrared signals from remotes and stores them in the Nano's remote slots. Open it from **Infrared -> Learn** (labeled Receive in older text). Saved commands are used by [Remote](/docs/infrared/remote), [Transmit](/docs/infrared/transmit), and [Rooms](/docs/infrared/rooms).
 
-The **Receive** app lets you record infrared (IR) signals from any remote control and store them on your BLEShark Nano.  
-These commands can later be replayed using the Transmit or Remote apps.
+### Recording a remote
 
-### How to Use the Receive App
+1. Open **Infrared -> Learn**.
+2. Pick a remote slot. The probe area is on the top-left corner of the device.
+3. Point the remote at the Nano and press the button you want to record when prompted.
+4. Repeat for each button you need.
 
-<Tabs>
-  <TabItem value="tv" label="TV Remotes">
-<ul className="step-list">
-  <li>Open the <strong>Receive</strong> app.</li>
-  <li>Select the remote slot where you'd like to store commands.</li>
-  <li>Point your TV remote at the IR receiver (top-left corner of the device).</li>
-  <li>The screen will prompt you to press a specific button.</li>
-  <li>Press the corresponding button on your remote to record it.</li>
-  <li>Repeat until all needed buttons are saved.</li>
-</ul>
-  </TabItem>
+The on-screen options let you retry with **[L]**, transmit the captured code with **[S]**, or save it with **[R]**.
 
-<TabItem value="other" label="Other Remotes">
-<ul className="step-list">
-  <li>Open the <strong>Receive</strong> app.</li>
-  <li>Select any available slot.</li>
-  <li>Point the IR remote at your BLEShark Nano.</li>
-  <li>Press the button you want to record.</li>
-</ul>
+You can upload `.ir` remote files to any of the five remote slots (up to 12 KB and 32 buttons each) through [Config -> Transfer](/docs/settings).
 
-  <strong>Use on-screen options:</strong>
-  <ul>
-    <li><strong>[L]</strong> to retry</li>
-    <li><strong>[S]</strong> to send</li>
-    <li><strong>[R]</strong> to save</li>
-  </ul>
-</TabItem>
+### Wirelessly sharing IR captures
 
+When Shiver mesh is running, background IR capture can decode legacy remote protocols, broadcast the code to paired Nanos, and show an **IR captured** notification. See [Shiver -> Execute](/docs/shiver/execute) for mesh IR receive and transmit commands.
 
-</Tabs>
-
-### Tips for Best Results
-
-- Keep the remote within 20 cm of the BLEShark Nano when recording.
-- Avoid direct sunlight or bright lighting during capture.
-- Each saved remote can store multiple commands.
-
-:::warning[Incompatible Remotes]
-Some smart TV remotes use Bluetooth or Wi-Fi Direct instead of infrared.  
-These cannot be recorded with the Receive app.
-:::
+Capture works best with the remote within about 20 cm, away from direct sunlight or bright lamps. Bluetooth and Wi-Fi remote controls do not send infrared signals and cannot be learned.

@@ -3,42 +3,38 @@ title: Dashboard
 sidebar_position: 3
 ---
 
-The Dashboard is the main view of the mesh. It shows which paired Nanos this device can hear directly, which ones are online anywhere on the mesh, and the current state of the connection. The <strong>About</strong> screen sits alongside it and shows static identity and radio info.
+The Dashboard shows which paired Nanos this device hears directly, which ones are online anywhere on the mesh, and the connection state. Open it from **Shiver -> Dashboard** and flip pages with **[L]** and **[R]**.
 
-### The Dashboard
-
-Open <strong>Shiver -> Dashboard</strong> and use <strong>[L]</strong> and <strong>[R]</strong> to flip between its pages.
+### Dashboard pages
 
 #### Overview
 
-Shows a quick summary of where this device stands on the mesh:
-
-- <strong>Connection state</strong>, such as <em>Connected</em>, <em>Probing</em>, or <em>Offline</em>.
-- How many <strong>neighbors</strong> the device can hear directly (one hop away).
-- How many <strong>paired Nanos are currently online</strong> across the mesh.
-- Uptime since the mesh came up.
+- **Connection state**: Connected, Probing, or Offline.
+- **Neighbors**: how many Nanos this device hears directly (one hop).
+- **Online**: how many paired Nanos are currently reachable.
+- **Uptime**: time since the mesh came up.
 
 #### Neighbors
 
-A list of the Nanos this device can hear directly. If the list is empty, you'll see <em>"No neighbors"</em>, which usually means paired devices are out of range or powered off.
+A list of Nanos this device hears directly. "No neighbors" usually means paired devices are out of range or powered off.
 
 #### Online
 
-A list of every paired Nano that's currently reachable, including ones more than one hop away. The list scrolls if there are more devices than fit on screen. If nobody is up yet, you'll see <em>"No nodes online"</em>.
+A scrolling list of every reachable paired Nano, including devices more than one hop away. "No nodes online" appears when nobody is reachable.
 
-### The About Screen
+### About screen
 
-<strong>Shiver -> About</strong> shows static identity and radio info. It has two pages, again navigated with <strong>[L]</strong> and <strong>[R]</strong>.
+Open **Shiver -> About** for static identity and radio details across two pages:
 
 #### Device
 
-- <strong>Name</strong> - the mesh name other Nanos see for this device, or the eFuse fallback if you haven't set one.
-- <strong>eFu</strong> - a short fingerprint of the chip's unique ID.
-- <strong>MAC</strong> - the last four bytes of the Wi-Fi MAC address.
+- **Name**: mesh name, or the eFuse fallback when unset.
+- **eFu**: short eFuse ID fingerprint.
+- **MAC**: last four bytes of the Wi-Fi MAC address.
 
 #### Mesh
 
-- <strong>Channel</strong> - which Wi-Fi channel the mesh is running on.
-- <strong>Role</strong> - whether this device is the current <em>Leader</em> (keeper of the shared time base) or a <em>Follower</em>.
-- <strong>Sync</strong> - the mesh sync state, one of <em>Offline</em>, <em>Bootstrap</em>, <em>Holdover</em>, or <em>Synced</em>.
-- <strong>Paired</strong> - total number of paired Nanos this device knows about.
+- **Channel**: mesh Wi-Fi channel.
+- **Role**: Leader (keeper of the shared clock) or Follower.
+- **Sync**: Offline, Bootstrap, Holdover, or Synced.
+- **Paired**: total number of paired Nanos known to this device.

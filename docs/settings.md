@@ -3,83 +3,101 @@ title: Settings
 sidebar_position: 9
 ---
 
-The BLEShark Nano gives you two places to tune how the device behaves, both under the <strong>Config</strong> entry on the main menu:
+Device options live under the **Config** menu on the main menu. **Config -> Settings** is the on-device editor, and **Config -> Transfer** runs the file portal over Wi-Fi.
 
-- <strong>Config -> Settings</strong> is the on-device editor. Toggle features, pick values, set names, no computer needed.
-- <strong>Config -> Transfer</strong> opens the file portal. Upload scripts or captive portal HTML, and export captured handshakes or your current settings.
+### On-device settings
 
-### Editing Settings On-Device
+Open **Config -> Settings** to browse categories and edit rows. Use **Config -> Settings -> Quick** (or hold [L] and [S] on Home) for the quick settings overlay.
 
-Open <strong>Config -> Settings</strong> to bring up the full settings editor. Use <strong>[L]</strong> and <strong>[R]</strong> to move through the list, and <strong>[S]</strong> to change or enter a row. Toggles flip on press. Numbers, pickers, and text fields open a small editor where <strong>[L]</strong> / <strong>[R]</strong> change the value and <strong>[S]</strong> saves.
+Use **[L]** and **[R]** to move between rows, and **[S]** to open or toggle a row. Toggles flip in place. Numbers, selectors, and text fields open an editor where [L] and [R] change the value and [S] saves.
 
-Settings are grouped by category:
+#### Menus
 
-#### Shiver
-
-- <strong>Mesh</strong> - turn the mesh on or off. Pairing is a separate action under <strong>Shiver -> Pair</strong>.
-- <strong>Name</strong> - the mesh name other Nanos see for this device. Up to 8 characters. Leave blank to fall back to the first four bytes of the eFuse ID.
-- <strong>Devices</strong> - view paired devices for Shiver.
-
-#### WiFi
-
-- <strong>WiFi Nets</strong> - manage the list of saved Wi-Fi networks. The Nano cycles through this list automatically on boot and during firmware updates until it finds one that's available, so you rarely need to touch it after first-time setup. Use the rows here to add new networks or remove old ones. The separate <strong>Wi-Fi -> Connect</strong> menu (not in Settings) is a testing tool for forcing a connection to a specific saved network so you can observe DHCP traffic, find an IoT device's IP, or run other tests against it.
-- <strong>Auto Crack</strong> - try the Nano's small common-password list after a handshake or PMKID capture. See <a href="/docs/pentesting/crack-psk">Crack PSK</a>.
-- <strong>Deauth Dly</strong> - delay between deauth frames, in milliseconds. Range 0 to 50.
-- <strong>AP Count</strong> - maximum number of access points to list when scanning. Range 10 to 500.
-- <strong>Evil SSID</strong> - Wi-Fi name the device broadcasts when running Evil Portal. Up to 32 characters.
-- <strong>Portal SSID</strong> - Wi-Fi name the device broadcasts when running Captive Portal. Up to 32 characters.
-
-#### Bluetooth
-
-- <strong>Key Delay</strong> - delay between keystrokes when sending Bad-BT payloads, in milliseconds. Range 1 to 100.
-- <strong>BT Name</strong> - the Bluetooth name the device advertises to phones and computers. Up to 20 characters.
-- <strong>Keypad</strong> - edit the eight Mini Keypad macro slots. Each slot holds one key combination up to 24 characters, for example <code>ctrl+alt+delete</code>.
-
-#### IR
-
-- <strong>Remotes</strong> - manage saved IR remotes. Rename or delete the ones you've captured.
+- **Layout**: pick Carousel, Three keys, Short list, or Full list. See [Home screen and profiles](/docs/misc/home-layouts).
+- **Left**, **Select**, **Right**: assign the three pins used by Three keys and Short list, or show **Enable pins** when pins are off.
+- **Profile**: switch between Home, Work, and Travel.
+- **Keys & files**: create up to three saved keypad sets and choose up to three text files for quick access.
 
 #### Display
 
-- <strong>Brightness</strong> - OLED brightness. Range 5 to 255, stepped by 5.
-- <strong>Boot Screen</strong> - pick which screen the device opens to after power-on: Main Menu, BLE Spam, Node Menu, IR Menu, Wi-Fi, BLE Tools, or Games.
-- <strong>Screensaver</strong> - toggle the screensaver, set its timeout, and pick a style. See <a href="/docs/misc/screensaver">Screensaver</a>.
+- **Brightness**: OLED brightness from 5 to 255 in steps of 5.
+- **Invert**: flip the display colors.
+- **Motion**: animation speed, set to Slow, Normal, or Fast.
+- **Screensaver**: enable or disable, set timeout (5 to 300 seconds), pick one of seven styles, enable **Save power**, and set the display sleep timeout (10 to 600 seconds). See [Screensaver](/docs/misc/screensaver).
 
 #### System
 
-- <strong>Emergency</strong> - enable or disable Emergency Mode. See <a href="/docs/misc/emergency-mode">Emergency Mode</a>.
-- <strong>Low Batt</strong> - battery percentage at which the low-battery warning kicks in. Range 5% to 25%.
-- <strong>Updates</strong> - <strong>Auto Update</strong> toggles the automatic OTA firmware check on boot, and <strong>Beta</strong> opts this device into beta firmware builds.
-- <strong>Upload AP</strong> - customize the Wi-Fi network the device uses when you open <strong>Config -> Transfer</strong>: SSID, username, password, and <strong>Rand Pass</strong> to have the device auto-generate a random password each time.
+- **Emergency**: enable Emergency Mode (hold [L] and [R] to open Flappy Bird). See [Emergency Mode](/docs/misc/emergency-mode).
+- **Low Batt**: low-battery warning threshold from 5% to 25%.
+- **Boot App**: choose which screen opens at power-on from 15 options. Hold [S] while powering on to force the main menu instead. See [Home screen and profiles](/docs/misc/home-layouts).
+- **Updates**: **Auto Update** toggles the boot update check, and **Beta** opts into beta firmware builds.
 
-At the bottom of the category list you'll find <strong>Reset All</strong>, which restores every setting on the device to its factory default. Use with care.
+#### Shiver
 
-### Transferring Files
+- **Mesh**: turn Shiver mesh on or off.
+- **Name**: mesh display name up to 8 characters. Leave it blank to use the first four bytes of the eFuse ID.
+- **Devices**: view paired Nanos. Pairing is under **Shiver -> Pair**.
 
-Open <strong>Config -> Transfer</strong> to bring up the file portal. The device starts its own Wi-Fi network; connect to it from a phone or computer and open the portal in your browser.
+#### Transfer
+
+- **SSID**: access point name for the transfer portal, up to 32 characters.
+- **Username** and **Password**: portal login credentials, up to 32 characters each.
+- **Rand Pass**: generate a random portal password each session.
+
+#### WiFi
+
+- **WiFi Nets**: manage saved networks. The Nano cycles this list on boot and during updates; use **Wi-Fi -> Connect** when you want to force one specific saved network for testing.
+- **Captive Portal SSID**: access point name for the Captive Portal app, up to 32 characters.
+- **Detailed Capture**: include extra client fingerprint data in portal submissions.
+- **Auto Crack**: test the built-in password list automatically after a handshake or PMKID capture.
+- **Spam AP Count**: number of fake networks broadcast during AP Spam, from 10 to 500.
+- **Deauth Packet Delay**: delay between deauth frames, from 0 to 50 ms.
+- **Evil Portal SSID**: access point name for the Evil Portal app, up to 32 characters.
+
+#### Bluetooth
+
+- **Mouse Speed**: pointer speed from 1 to 10.
+- **Mouse Acceleration**: turn pointer acceleration on or off.
+- **Bad-BT Key Delay**: delay between keystrokes, from 1 to 100 ms.
+- **Bad-BT Advertising Name**: Bluetooth name advertised by Bad-BT, up to 20 characters.
+- **Bad-BT Keyboard**: keyboard layout, set to QWERTY, AZERTY, QWERTZ, or Dvorak.
+- **Keypad**: edit the ten Mini Keypad gesture slots. See [Mini Keypad](/docs/apps/mini-keypad).
+
+#### IR
+
+- **Remotes**: rename or delete saved IR remotes.
+
+At the bottom of the category list, **Reset All** restores every setting to factory defaults.
+
+### Transfer portal
+
+Open **Config -> Transfer** to start the file portal. The Nano creates a Wi-Fi access point and serves a web page at [nano.place](https://nano.place) or the gateway IP shown on screen. The screen displays the network name and login credentials.
 
 <ul className="step-list">
-  <li>Open <strong>Config -> Transfer</strong> on your BLEShark Nano.</li>
-  <li>Connect to the Wi-Fi network shown on the screen, using the login credentials displayed on the device.</li>
-  <li>The captive portal should open automatically. If it doesn't, visit <a href="https://nano.place"><strong>nano.place</strong></a> in your browser to force it.</li>
-  <li>From the portal, upload or download the files you need.</li>
+  <li>Open <strong>Config -> Transfer</strong> on the Nano.</li>
+  <li>Join the Wi-Fi network shown on screen using the displayed credentials.</li>
+  <li>The portal should open automatically. If it does not, open <a href="https://nano.place">nano.place</a> in your browser.</li>
+  <li>Upload or download files from the portal, or edit keypad, timer, alert, reply, room, and shortcut settings.</li>
 </ul>
 
-#### What You Can Upload
+#### Uploads
 
-- <strong>DuckyScript</strong> files for Bad-BT.
-- <strong>Text files</strong> for the TxtViewer app.
-- <strong>Captive portal HTML</strong> for the Captive Portal and Evil Portal apps.
-- <strong>Custom Wi-Fi name lists</strong> (CSV) for Wi-Fi AP Spam.
+- **DuckyScript** files for Bad-BT.
+- **Text files** (up to 25 KB) for TxtViewer and saved text shortcuts.
+- **Captive portal HTML** for Captive Portal and Evil Portal, plus portal JSON for Karma.
+- **Wi-Fi name lists** (CSV) for AP Spam.
+- **`.ir` remote files** (up to 12 KB and 32 buttons per remote) for the five remote slots.
+- **Custom boot splash image**: a 64x48 1-bit monochrome bitmap.
 
-#### What You Can Download
+#### Downloads and backup
 
-- <strong>Handshake PCAP</strong> - a ZIP archive of every Wi-Fi handshake captured on the device.
-- <strong>Settings JSON</strong> - the device's current settings file, so you can back it up or transfer it to another Nano.
-- <strong>Portal JSON</strong> - submitted credentials captured by the Evil Portal and Captive Portal apps.
-- <strong>Portal HTML</strong> - the last HTML page you uploaded, so you can pull it back for editing.
-- <strong>Wi-Fi names list</strong> - the CSV you uploaded for AP Spam.
+- **Handshake PCAP**: ZIP archive of every Wi-Fi handshake saved on the device.
+- **Settings JSON**: current settings file for backup or restore onto another Nano.
+- **Portal JSON**: captured submissions from captive portals.
+- **Portal HTML**: the active custom portal page for editing and re-upload.
+- **Wi-Fi names list**: the uploaded AP Spam CSV.
+- **Full backup**: complete JSON export of settings, profile, pins, and configuration files.
 
-:::tip
-If you have a mesh set up, you can also move handshakes, settings, and portal submissions <em>between Nanos</em> over Shiver, no computer needed. See <a href="/docs/shiver/sync">Sync</a>.
+:::tip[Move files between Nanos without a computer]
+With a Shiver mesh active, use [Sync](/docs/shiver/sync) to copy handshakes, settings, portal captures, and individual files directly between paired Nanos.
 :::

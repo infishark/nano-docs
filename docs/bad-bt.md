@@ -3,62 +3,37 @@ title: Bad-BT
 sidebar_position: 6
 ---
 
-**Bad-BT** is a powerful Bluetooth-based payload injector built into the BLEShark Nano. It works like a wireless Rubber Ducky for Bluetooth devices - letting you:
+Bad-BT emulates a Bluetooth keyboard and runs DuckyScript payloads on a paired host. Open it from **Bad-BT** on the main menu.
 
-- Emulate a Bluetooth keyboard
-- Inject DuckyScript-style payloads
-- Prank, test, or demonstrate real-world vulnerabilities
-- Automate keystrokes
-
-Once connected, you can control the target device remotely with a single tap.
-### How to Use It
-
-Follow these steps to use the Bad-BT feature:
-
-<ol className="step-list">
-  <li>Navigate to the <strong>Bad-BT</strong> menu on your BLEShark Nano.</li>
-  <li>Select a script type (e.g. <code>prank</code> or <code>custom</code>).</li>
-  <li>Choose the specific script you want to run.</li>
-  <li>Connect to your target device via Bluetooth.</li>
-  <li>Once paired, press [S] to instantly execute the payload.</li>
-</ol>
-
-:::tip[Important!]
-If you previously paired your BLEShark Nano using the **TikTok Scroller** app, un-pair it first.  
-That mode registers the device as a mouse - not a keyboard - and prevents Bad-BT from functioning.
-:::
-
-### Uploading Your Own Scripts
-
-You can write and upload your own DuckyScript files using the on-device Transfer portal:
-
-<ol className="step-list">
-  <li>Create your script using <code>.txt</code> format with DuckyScript commands.</li>
-  <li>Turn on the BLEShark Nano and open <strong>Config -> Transfer</strong>.</li>
-  <li>Connect to the BLEShark Wi-Fi network, enter the credentials shown on-screen.</li>
-  <li>Under the <strong>Upload Files</strong> section, click <strong>BadUSB Script</strong> and select your file.</li>
-  <li>Once the upload completes, the script is ready to run from the Bad-BT menu.</li>
-</ol>
-
-To run your uploaded script, just select the **custom** option from the Bad-BT menu.
-
-### Editing DuckyScript On-Device
-
-You can also write and edit DuckyScript files directly on the BLEShark Nano, no computer needed.
+### Running a script
 
 <ul className="step-list">
-  <li>Open <strong>Bad-BT -> Edit</strong> on your device.</li>
-  <li>You'll see every line of the current script, plus <strong>+ Add Line</strong>, <strong>Save</strong>, and <strong>Back</strong> at the bottom of the list.</li>
-  <li>Selecting an existing line opens an actions menu with <strong>Edit</strong>, <strong>Insert After</strong>, <strong>Delete</strong>, and <strong>Back</strong>. Pick one to apply it.</li>
-  <li><strong>+ Add Line</strong> appends a new empty line at the bottom for you to fill in.</li>
-  <li>When you have unsaved changes, the <strong>Save</strong> label shows a trailing asterisk (<code>Save *</code>). Select it to commit your changes.</li>
+  <li>Open <strong>Bad-BT</strong> on the main menu.</li>
+  <li>Pick a script category: <strong>Custom</strong>, <strong>General</strong>, <strong>Prank</strong>, <strong>Android</strong>, or <strong>Dangerous</strong>.</li>
+  <li>Select a script, then pair the Nano with the target device.</li>
+  <li>Press <strong>[S]</strong> to run the payload.</li>
 </ul>
 
-:::info[Limits]
-Scripts edited on-device can hold up to <strong>1024 lines</strong>, and each line can be up to <strong>64 characters</strong> long. The on-device editor and the Transfer portal edit the same script file, so changes you make on the device will show up in later exports, and the other way around.
-:::
+If you previously paired the Nano as the Scroller or Mouse app, unpair it first. Those apps advertise as a mouse rather than a keyboard, and the host will not accept keyboard input until it is re-paired.
 
-:::danger[Legal Warning]
-Bad-BT is intended for **educational, testing, and ethical security use** only.  
-Unauthorized access or injection of payloads without consent is illegal and strictly prohibited.
+### Uploading scripts
+
+<ul className="step-list">
+  <li>Save your script as a <code>.txt</code> file containing DuckyScript commands.</li>
+  <li>Open <strong>Config -> Transfer</strong> on the Nano.</li>
+  <li>Connect to the portal Wi-Fi network and sign in with the credentials shown on screen.</li>
+  <li>Upload the file under <strong>BadUSB Script</strong>.</li>
+  <li>Run it from <strong>Bad-BT -> Custom</strong>.</li>
+</ul>
+
+### Editing on the device
+
+Bad-BT includes an on-device editor under **Bad-BT -> Edit**. It shows every line of the current script along with **+ Add Line**, **Save**, and **Back**.
+
+Selecting a line opens a menu with **Edit**, **Insert After**, **Delete**, and **Back**. **+ Add Line** appends an empty line at the end. When you have unsaved changes, the save label shows an asterisk (`Save *`).
+
+Scripts edited on the device can hold up to 1024 lines of up to 64 characters each. The editor and the Transfer portal work on the same script file.
+
+:::danger[Authorized use only]
+Bad-BT is intended for education, testing, and authorized security work. Do not run payloads on devices without permission.
 :::

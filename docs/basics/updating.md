@@ -2,50 +2,33 @@
 title: Updating
 ---
 
-Firmware updates improve performance, fix bugs, and add new features to your BLEShark Nano.  
-Keeping your device updated ensures you're always running the latest enhancements.
+Firmware updates fix bugs and add new features. The Nano checks for updates on boot when automatic updates are enabled and a saved Wi-Fi network is reachable.
 
-Your BLEShark Nano checks for updates every time it boots (as long as it's connected to Wi-Fi).  
-It compares the installed version to the latest release available from InfiShark's update servers.  
-This check is quick - usually takes about <strong>1-5 seconds</strong>.
+Automatic updates are on by default. Turn them off or switch to beta builds under **Config -> Settings -> System -> Updates**.
 
-Automatic updates are <strong>enabled by default</strong>, but you can turn them off from <strong>Config -> Settings -> System -> Updates</strong>.
-
-### How Auto Updates Work
+### Automatic updates
 
 <ul className="step-list">
-  <li>On boot, if an update is available, you’ll see: <em>“Do you want to update?”</em></li>
-  <li>Use <strong>[L]</strong> and <strong>[R]</strong> to toggle your choice.</li>
-  <li>Press <strong>[S]</strong> to confirm and start the update.</li>
+  <li>On boot, if a newer release exists, the Nano shows a "Do you want to update?" prompt.</li>
+  <li>Use <strong>[L]</strong> and <strong>[R]</strong> to choose Yes or No.</li>
+  <li>Press <strong>[S]</strong> to confirm.</li>
 </ul>
 
-### What Happens During an Update
+During the update, the Nano downloads signed firmware over HTTPS, verifies its checksum, installs it, and reboots. This usually takes one to two minutes.
+
+### Web flasher
+
+Use the web flasher at [flasher.infishark.com](https://flasher.infishark.com) to install or recover setup firmware. Regular firmware releases arrive through over-the-air updates once the device is online.
 
 <ul className="step-list">
-  <li>The latest firmware is downloaded from the official repo.</li>
-  <li>It installs automatically - no user input needed.</li>
-  <li>Total time: usually <strong>1-2 minutes</strong>.</li>
+  <li>Open <a href="https://flasher.infishark.com">flasher.infishark.com</a> in desktop Chrome or Edge.</li>
+  <li>Plug the Nano into your computer with a USB-C cable and set the side switch to <strong>ON</strong>.</li>
+  <li>Select <strong>Connect</strong> and pick the Nano's serial port.</li>
+  <li>Follow the page prompts to install setup firmware.</li>
 </ul>
 
-Once it's done, you’ll have the newest features, fixes, and improvements - no cables, no hassle.
+After a manual flash, the Nano boots into setup mode. Follow [Getting Started](/docs/basics/getting-started) to reconnect it to Wi-Fi and resume automatic updates.
 
-### Web Flasher
-
-If you need to flash the setup firmware manually, for example during first-time setup, for recovery, or to get back to a clean state, use the official web flasher at <a href="https://flasher.infishark.com">flasher.infishark.com</a>.
-
-:::note[Setup firmware only]
-The web flasher currently installs <strong>setup firmware only</strong>. It's for first-time setup and recovery, not for applying regular release updates. Full firmware releases ship via over-the-air updates once the device is online.
-:::
-
-<ul className="step-list">
-  <li>Open <a href="https://flasher.infishark.com">flasher.infishark.com</a> in a supported browser.</li>
-  <li>Plug your BLEShark Nano into your computer with a USB-C cable, and flip the side switch to <strong>ON</strong>.</li>
-  <li>Click <strong>Connect</strong> and pick your device's serial port from the browser prompt.</li>
-  <li>Follow the on-screen instructions to install the latest setup firmware.</li>
-</ul>
-
-After a manual flash, the device boots into setup mode. Follow the <a href="/docs/basics/getting-started">Getting Started</a> guide to bring it back online. Once it's connected to Wi-Fi, automatic updates take over from there.
-
-:::note[Browser Support]
-The web flasher uses the <strong>Web Serial API</strong>, which is available on desktop <strong>Chrome</strong> and <strong>Edge</strong>. Safari, Firefox, and mobile browsers are not supported.
+:::note[Browser support]
+The web flasher uses the Web Serial API, which is available in desktop Chrome and Edge. It does not work in Safari, Firefox, or mobile browsers.
 :::

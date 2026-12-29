@@ -1,30 +1,30 @@
 ---
 title: FAQ
-sidebar_position: 10
+sidebar_position: 12
 ---
 
 # FAQ
 
 ## Does the CLI replace the OLED UI?
 
-No. Handheld workflows (including Shiver mesh) remain first-class. The CLI is for host-driven research and automation.
+No. Handheld workflows, including the Shiver mesh, remain first-class. The CLI covers host-driven research and automation.
 
-## Why is firmware still closed?
+## Why is firmware closed?
 
-The product firmware stays closed. The **host** SDK/CLI is open so you can script the radio without reverse-engineering flash images. That is intentional: device = RF peripheral, host = programmable side.
+The product firmware stays closed. The host SDK and CLI are open so you can script the radio without reverse-engineering flash images.
 
-## Linux-only features?
+## Which features require Linux?
 
-Today, **Wi-Fi adapter** and **BLE HID bridge** expect Linux (tun / evdev / hidraw). Other commands use plain serial and work wherever the OS exposes the CDC port.
+Wi-Fi adapter and BLE HID bridge expect Linux (tun, evdev, hidraw, and root). Other commands use serial and work wherever the OS exposes the CDC port.
 
-## Associated monitor vs channel monitor?
+## Associated monitor vs channel monitor
 
-- **Channel monitor** - no join; you pick the channel; pure RF sniff.  
-- **Associated monitor** - join with `--ssid`/`--pass` or `--index`, then promisc on the AP channel. Other clients' unicast stays encrypted; you are not "on the LAN as a full decryptor."
+- **Channel monitor** does not join a network. Pick a channel and sniff RF traffic.
+- **Associated monitor** joins with `--ssid`/`--pass` or `--index`, then sniffs on the AP channel. Other clients' unicast traffic stays encrypted.
 
-## Can I decrypt everyone's Wi-Fi because I joined?
+## Can I decrypt everyone's Wi-Fi after joining?
 
-No. Association gives the Nano its own keys (and group keys for that BSS). Other stations' pairwise traffic remains protected. For handshake cracking, use `wifi handshake` + host hashcat.
+No. Association gives the Nano its own keys and group keys for that BSS. Other stations' pairwise traffic remains protected. For password auditing, use `wifi handshake` and hashcat on the host.
 
 ## Where is the full flag list?
 
@@ -32,11 +32,10 @@ No. Association gives the Nano its own keys (and group keys for that BSS). Other
 infishark --help
 infishark wifi --help
 infishark wifi monitor --help
-# etc.
 ```
 
-Guides on this site prioritize workflows over duplicating every flag.
+Guides here prioritize workflows over copying every flag.
 
-## Will there be an app store?
+## What is the CTF feature?
 
-A community **app catalog** (`infishark app list|install|...`) is planned. It is not part of the initial docs surface until the feature ships.
+`infishark ctf` works with the hardware CTF service at `ctf.infishark.com` to manage accounts, flash challenge boxes, read hints, reset a box, and submit flags. See [CTF (CLI)](./ctf.md) for the full command set. A community app catalog (`infishark app list|install`) is planned for a future release.

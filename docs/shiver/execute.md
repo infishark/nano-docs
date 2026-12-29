@@ -3,48 +3,36 @@ title: Execute
 sidebar_position: 5
 ---
 
-Execute lets one Nano tell other paired Nanos to run a command. Instead of walking around to each device, you pick a command on one of them and it fans out across the mesh.
+Execute lets one Nano tell other paired Nanos to run a command. Open it from **Shiver -> Execute**.
 
-Open <strong>Shiver -> Execute</strong> to start.
+### The flow
 
-### The Flow
-
-Execute walks you through a short three-step picker, followed by a dispatch screen.
+Execute walks through a picker followed by a dispatch screen:
 
 <ul className="step-list">
-  <li><strong>Pick a category</strong>: <strong>WiFi</strong>, <strong>BLE</strong>, <strong>IR</strong>, or <strong>Manage</strong>.</li>
-  <li><strong>Pick a command</strong> within that category.</li>
-  <li><strong>Pick the targets</strong>: either <strong>All Devices</strong> (every online paired Nano), or pick a subset from the list.</li>
-  <li>The device shows a dispatch screen while the command is sent out, with a short grace period (about three seconds) before this device also runs the command locally.</li>
+  <li>Pick a category: <strong>WiFi</strong>, <strong>BLE</strong>, <strong>IR</strong>, or <strong>Manage</strong>.</li>
+  <li>Pick a command in that category.</li>
+  <li>Pick targets: <strong>All Devices</strong> (every online paired Nano), individual Nanos, or a multi-select subset.</li>
+  <li>The dispatch screen sends the command, waits a short grace period, then runs the command locally too.</li>
 </ul>
 
-At any point before dispatch finishes, you can go back and change your selection.
+You can go back and change selections before dispatch finishes.
 
-### Command Categories
+### Command categories
 
-The exact command list under each category evolves as new features land in firmware, so the definitive list is always the one shown on your device. At a high level:
+- **WiFi**: Captive Portal, Scan Networks, Deauth (where legal), Handshake, and AP Spam (Rickroll, Random, Funny, or Targeted).
+- **BLE**: Scan.
+- **IR**: TV-B-Gone, Custom IR TX, and IR RX.
+- **Manage**: Update, Diagnostic, Stop All, and Restart.
 
-- <strong>WiFi</strong> covers the Wi-Fi pentesting and scanning tools: captive portal, network scan, deauth (where legal), handshake capture, AP spam, and similar.
-- <strong>BLE</strong> covers Bluetooth features such as BLE spam and Bluetooth scans.
-- <strong>IR</strong> covers infrared transmit and receive features, including the universal power-off routine.
-- <strong>Manage</strong> covers meta actions on the mesh itself: updating firmware on targets, running diagnostics, stopping whatever the targets are currently doing, and restarting them.
+### Target selection
 
-Open <strong>Shiver -> Execute</strong> on your device and browse the categories to see the current catalogue.
+When a command needs targets, you can choose **All Devices**, select individual online Nanos by mesh name, or use multi-select. **Diagnostic** opens the mesh diagnostics view directly on the local Nano instead of dispatching.
 
-### Target Selection
+### Dispatch screen
 
-When you pick a command that needs a target, you get:
+Once confirmed, the Nano shows a dispatch view while it sends the command. After the grace period, this Nano joins in and runs the same action locally. Press **[S]** during Captive Portal or AP Spam dispatch to stop the targets.
 
-- <strong>All Devices</strong> - every paired Nano that's online right now.
-- A list of individual Nanos by their mesh names.
-- <strong>Back</strong> - return to the command picker.
-
-Pick <strong>All Devices</strong> for the fastest sweep, or pick specific ones if you only want to involve a subset of your group.
-
-### The Dispatch Screen
-
-Once you confirm, the device shows a progress view while it sends the command out. The screen stays on long enough to catch any immediate failures, then this Nano joins in and runs the command too. That three-second grace is deliberate: it lets the other devices start first so you can watch their progress on a neighbor's Dashboard if you want.
-
-:::warning[Legal Disclaimer]
-Many Execute commands trigger pentesting features across multiple devices at once. Only use them on networks and devices you own or are explicitly authorized to test. Responsibility for how Execute is used sits entirely with the person who starts it.
+:::warning[Authorized testing only]
+Execute can trigger pentesting features across multiple devices at once. Use it only on networks and devices you own or have explicit permission to test.
 :::

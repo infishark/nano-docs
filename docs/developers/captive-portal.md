@@ -2,19 +2,18 @@
 title: Captive Portal
 ---
 
-This guide helps you create your own custom HTML-based captive portals for use with the BLEShark Nano.  
-You can fully control the user experience - from styling to data submission - using simple HTML + JS.
+This guide covers building custom HTML captive portals for the BLEShark Nano. Upload pages through **Config -> Transfer**, or serve a multi-file portal from a computer with `infishark wifi portal --dir`.
 
-## Basic Requirements
+## Basic requirements
 
-To ensure compatibility with BLEShark Nano's firmware, your captive portal must:
+For firmware compatibility, a captive portal page should:
 
-- Use standard HTML
-- Collect form input data using `input`, `checkbox`, `select`, etc.
-- Send a `POST` request to `/sendJSON` with valid JSON.
-- **Include the field `savetostorage`** (lowercase!) if you want the BLEShark Nano to persist the config
+- Use standard HTML and CSS.
+- Collect input using standard elements (`input`, `checkbox`, `select`, and so on).
+- Send a `POST` request with JSON to `/sendJSON`.
+- Include a `savetostorage` field (lowercase) when you want the device to persist submitted settings.
 
-## Minimal Working Example
+## Minimal example
 
 ```html
 <!DOCTYPE html>
@@ -65,9 +64,11 @@ To ensure compatibility with BLEShark Nano's firmware, your captive portal must:
 </body>
 </html>
 ```
-## JSON Structure
 
-The BLEShark Nano expects the form data to be structured like this:
+## JSON structure
+
+The Nano accepts any JSON object posted to `/sendJSON`:
+
 ```json
 {
   "ssid": "MyNetwork",
@@ -76,19 +77,14 @@ The BLEShark Nano expects the form data to be structured like this:
 }
 ```
 
-- Any keys can be used - but savetostorage must be present
-- savetostorage: true tells the BLEShark to save the config permanently
-- Without it, the data will be used once and discarded after reboot
+- Any field names are accepted, as long as `savetostorage` is present.
+- `savetostorage: true` tells the device to save the settings permanently. Without it, the data is used once and discarded on reboot.
+- Give each input element a unique ID.
 
-:::tip
-Make sure all input fields have unique IDs.
-:::
+## Captive portal endpoints
 
-And that's about it. Enjoy creating your captive portals!
-:::danger[Legal Disclaimer]
-The Captive Portal is intended for educational use in controlled environments.  
-Never use it to capture real user credentials or impersonate real websites.
+The portal responds to standard connectivity probe URLs (`/generate_204`, `/gen_204`, `/hotspot-detect.html`, `/connecttest.txt`, `/ncsi.txt`, and `/canonical.html`) with a redirect to the portal page. A GET to `/get` returns 204. Requests with a non-gateway Host header redirect back to the gateway.
 
-Misuse may result in criminal charges, privacy violations, or fines under cybersecurity law.  
-InfiShark Technologies Inc. does not support or take responsibility for unauthorized deployments of this feature.
+:::danger[Authorized testing only]
+Captive portals are for education and controlled testing. Never use them to collect real credentials or impersonate real services.
 :::

@@ -2,39 +2,27 @@
 title: Shortcut Guide
 ---
 
-Learn how to use keypad and infrared shortcuts to control your devices faster and more efficiently.
+The BLEShark Nano has three physical buttons: **[L]** (left), **[S]** (select), and **[R]** (right). The Mini Keypad and IR Remote apps use button gestures to fire commands without scrolling through menus.
 
-### Overview
+### Gesture map
 
-The BLEShark Nano uses just three physical buttons - Left, Select, and Right - but supports a wide range of input combinations through carefully designed shortcuts.
+| Gesture | Trigger |
+| --- | --- |
+| [R] tap | Command 1 |
+| [S] tap | Command 2 |
+| [L] tap | Command 3 |
+| [R] double-tap | Command 4 |
+| [S] double-tap | Command 5 |
+| [L] double-tap | Command 6 |
+| [R] hold | Command 7 |
+| [L] hold | Command 8 |
+| [R] tap then hold | Command 9 |
+| [L] tap then hold | Command 10 |
 
-These shortcuts can be used in the **Remote** app for transmitting infrared signals, as well as in the **Keypad** app to trigger your saved actions with minimal effort.
+Hold **[S]** and **[R]** together inside the app to display the current mapping on screen.
 
-### Button Reference
+### Timing and usage
 
-- **[L]** - Left
-- **[S]** - Select (middle button)
-- **[R]** - Right
+Taps register on release. Double-taps allow 300 ms between presses, and a hold registers after 350 ms. Hold [S] for 1250 ms to leave the app.
 
-### Shortcut Combinations
-
-Below are the supported shortcut triggers:
-
-- Press **[L]** once -> Command #1  
-- Press **[S]** once -> Command #2  
-- Press **[R]** once -> Command #3  
-- Double-press **[L]** -> Command #4  
-- Double-press **[S]** -> Command #5  
-- Double-press **[R]** -> Command #6  
-- Hold **[L]** for 300ms -> Command #7  
-- Hold **[R]** for 300ms -> Command #8
-
-### Notes on Usage
-
-With the **Remote** app, these shortcuts allow you to transmit infrared commands instantly  ideal for controlling TVs, air conditioners, or other devices on the fly. The speed and simplicity make this system far superior to manually selecting commands one at a time through the **Transmit** app.
-
-And for the **Keypad** app, shortcuts are essential. With only three buttons, the shortcut system unlocks its full potential, giving you precise and flexible control over your configured actions.
-
-:::note[Learning Time]
-It may take a few minutes of practice (typically 5 to 10) to become fully comfortable with the timing of double presses and holds. Once memorized, the shortcut system provides a significantly faster and more efficient experience compared to navigating manually through menus.
-:::
+In the IR Remote app, these gestures transmit learned IR buttons right away. In the Mini Keypad app, each slot sends its saved key combination over Bluetooth HID. See [Mini Keypad](/docs/apps/mini-keypad) for editing slots and [Rooms](/docs/infrared/rooms) for assigning room actions to the same ten gestures.

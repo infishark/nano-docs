@@ -1,23 +1,16 @@
 ---
 title: Transmit
+sidebar_position: 4
 ---
 
-The **Transmit** app lets you send recorded infrared (IR) commands from your BLEShark Nano to control TVs, AC units, projectors, and more.
-
-If you prefer shortcut-based control, check out the [IR Remote App](https://github.com/grdashark/BLEShark/wiki/%F0%9F%9A%A6-IR-Remote).
-
-### How to Use the Transmit App
+The Transmit app sends a saved infrared command from one of the five remote slots. Use it when you need to pick a command by name rather than triggering it with a gesture.
 
 <ul className="step-list">
-  <li>Open the <strong>Transmit</strong> app from the main menu.</li>
-  <li>Select the remote you want to use.</li>
-  <li>Aim the BLEShark Nano directly at the target device.</li>
-  <li>Use <strong>[L]</strong> and <strong>[R]</strong> to navigate through saved commands.</li>
-  <li>Press <strong>[S]</strong> to transmit the selected command.</li>
+  <li>Open <strong>Infrared -> Transmit</strong>.</li>
+  <li>Select the remote slot and the command you want to send.</li>
+  <li>Aim the Nano at the target device and press <strong>[S]</strong> to transmit.</li>
 </ul>
 
-### Tips for Best Results
+Use **[L]** and **[R]** to scroll crisp command rows. For faster gesture-based control, use [Remote](/docs/infrared/remote) or build multi-step sequences in [Rooms](/docs/infrared/rooms).
 
-- Aim the BLEShark Nano directly at the target device’s IR sensor.  
-- Make sure you’ve already saved commands using the **Receive** app.  
-- IR signals work best indoors. Avoid strong light, sunlight, or reflective surfaces.
+Commands must be recorded with [Learn](/docs/infrared/receive) or uploaded as an `.ir` file before they appear here. Aim directly at the device's IR receiver and keep bright light out of the path for the best range.

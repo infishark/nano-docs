@@ -7,18 +7,18 @@ sidebar_position: 2
 
 ## Prerequisites
 
-- A BLEShark Nano with firmware that includes the USB control plane (v1.1.0 or later for the full CLI surface)
-- A free USB port and a data-capable cable
-- On Linux: membership in the `dialout` or `uucp` group may be required for serial access
-- For some tools only: **Linux** (+ root) for Wi-Fi adapter and BLE HID bridge
+- A BLEShark Nano with firmware supporting the USB control plane.
+- A free USB port and a data-capable cable.
+- On Linux, membership in the `dialout` or `uucp` group for serial access.
+- For Wi-Fi adapter and BLE HID bridge: Linux and root.
 
-You do **not** need a Rust toolchain for the normal CLI install once prebuilt binaries are published.
+You do not need a Rust toolchain for the prebuilt CLI install.
 
 ## Install the CLI
 
-One command. The installer downloads a prebuilt `infishark` binary for your platform, or builds from source with your Rust toolchain if no binary is published yet.
+The installer downloads a prebuilt `infishark` binary for your platform, or falls back to building from source if no binary is available.
 
-### Linux / macOS
+### Linux and macOS
 
 ```sh
 curl -fsSL https://cdn.infishark.com/install.sh | sh
@@ -30,16 +30,14 @@ curl -fsSL https://cdn.infishark.com/install.sh | sh
 irm https://cdn.infishark.com/install.ps1 | iex
 ```
 
-The binary is installed to:
+The binary installs to:
 
 | Platform | Location |
 | --- | --- |
 | Linux / macOS | `~/.local/bin` |
 | Windows | `%USERPROFILE%\.infishark\bin` |
 
-Put that directory on your `PATH` if the installer did not already.
-
-On Linux source builds, the script may install `libudev` and `pkg-config` when a from-source fallback is needed.
+Add that directory to your `PATH` if the installer did not already. Linux source builds may need `libudev` development packages and `pkg-config`.
 
 ## Check the install
 
@@ -49,7 +47,7 @@ infishark ports --all
 infishark ports --json
 ```
 
-If nothing shows up: try another cable (data, not charge-only), another USB port, and confirm the OS shows a serial CDC device.
+If no device appears, try another data cable or USB port, and verify the OS exposes a serial CDC device. You can also enter the interactive shell with `infishark` and run `ports` and `select`.
 
 ## Force a port
 
@@ -59,12 +57,12 @@ infishark --port /dev/ttyACM0 device info
 infishark --port COM5 device info
 ```
 
-## Use the Rust SDK in your own project
+## Use the Rust crate
 
 The CLI is built on the `infishark` library crate. Add it from Git:
 
 ```sh
-cargo add infishark --git https://github.com/infishark/infishark
+cargo add infishark --git https://git.infishark.com/infishark/infishark
 ```
 
 Minimal example:
@@ -81,25 +79,21 @@ fn main() -> infishark::Result<()> {
 }
 ```
 
-Runnable examples live in the repo under `core/examples/` (`ble_scan`, `wifi_scan`, `device_info`).
+Runnable examples live under `core/examples/` (`ble_scan`, `wifi_scan`, `device_info`).
 
-## Optional: build the CLI from a local checkout
-
-If you are developing the CLI itself:
+## Build from source
 
 ```sh
-git clone https://github.com/infishark/infishark
+git clone https://git.infishark.com/infishark/infishark
 cd infishark
 cargo build -p infishark-cli --release
 # binary: target/release/infishark
 ```
 
-Requires a Rust toolchain ([rustup](https://rustup.rs/)). On Linux you need `libudev` development packages and `pkg-config`.
+Requires Rust 1.85 or newer via [rustup](https://rustup.rs/). On Linux you also need `libudev` development packages and `pkg-config`.
 
-## License note
+## License
 
-The host SDK/CLI is GPL-3.0-only. The BLEShark Nano firmware is a separate, closed-source product. See the [infishark README](https://github.com/infishark/infishark) for details and commercial licensing contact.
+The host SDK and CLI are GPL-3.0-only. The BLEShark Nano firmware is closed-source. See the repository README for commercial licensing contact at `support@infishark.com`.
 
-## Next
-
-[Quick start](./quickstart.md)
+Next: [Quick start](./quickstart.md).

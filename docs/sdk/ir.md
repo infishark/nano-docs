@@ -9,29 +9,34 @@ sidebar_position: 7
 infishark ir <command> ...
 ```
 
-## Receive
+## Receive and save
 
 ```bash
-infishark ir rx                 # listen until Ctrl-C
-infishark ir show 1             # detail from last session
+infishark ir rx                        # listen until Ctrl-C
+infishark ir rx --once --verbose       # stop after first capture with raw timings
+infishark ir rx --out captured.ir      # save session directly to a .ir file on stop
+infishark ir show 1                    # detail from last session (omit # to re-list)
+infishark ir save remote.ir            # save all captures from last rx session
+infishark ir save remote.ir 1,3        # save specific capture numbers
 ```
 
-Captures may include decoded protocol fields and/or raw timings (depending on what was heard).
+Captures include decoded protocol fields or raw timings depending on what was heard.
 
 ## Transmit
 
 ```bash
-infishark ir tx nec 20DF10EF
-infishark ir tx remote.ir              # default / first button
-infishark ir tx remote.ir Power        # named button
-infishark ir raw ...                     # raw mark/space (see --help)
+infishark ir tx nec 20DF10EF --bits 32 --repeats 2
+infishark ir tx remote.ir              # default or first button
+infishark ir tx remote.ir Power        # named button or button #
+infishark ir tx --capture 1            # resend from the last rx session
+infishark ir raw --khz 38 --timings 9000,4500,560
 infishark ir tvbgone
 ```
 
-## Install remotes on the device
+## Upload remotes to the device
 
 ```bash
-infishark ir push remote.ir            # into a remote slot (see --help)
+infishark ir push remote.ir --slot 1
 ```
 
-Host-side `.ir` parse/write supports library/signals style files for edit/export workflows. On-device remotes can also be managed via the transfer portal on recent firmware.
+`--slot` selects which on-device remote slot (1 to 5) to overwrite. Host-side `.ir` parsing and writing support Flipper-style signals files for editing and export. On-device remotes can also be uploaded through the transfer portal.

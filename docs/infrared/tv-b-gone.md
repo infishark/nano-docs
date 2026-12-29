@@ -1,27 +1,19 @@
 ---
 title: TV-B-Gone
+sidebar_position: 1
 ---
 
-**TV-B-Gone** is a universal IR feature that sends power-off signals for hundreds of TV brands.  
-It cycles through each code automatically until it finds one that works, making it effective in places like stores, restaurants, and waiting rooms.
-
-### How to Use TV-B-Gone
+TV-B-Gone sends power-off codes for a large library of TV brands. It cycles through codes automatically until a TV turns off.
 
 <ul className="step-list">
-  <li>Navigate to <strong>IR Tools</strong> from the main menu.</li>
-  <li>Select <strong>TV-B-Gone</strong> and press the confirm button.</li>
-  <li>Point the BLEShark Nano at the target TV.</li>
-  <li>Wait while the device cycles through power-off commands.</li>
-  <li>The screen will turn off once the correct signal is sent - no further input needed.</li>
+  <li>Open <strong>Infrared -> TV-B-Gone</strong>.</li>
+  <li>Point the Nano at the TV and press <strong>[S]</strong> to begin.</li>
+  <li>Wait while the Nano cycles through power-off codes.</li>
+  <li>The cycle ends once the signal has been sent.</li>
 </ul>
 
-### Tips for Best Results
+Keep the Nano pointed at the TV's IR receiver throughout the sweep. Some displays respond slower than others, so give the full cycle time to finish.
 
-- Keep the BLEShark Nano pointed directly at the TV's IR receiver.  
-- Some TVs may take longer to respond, the Nano is cycling through many brand codes.
-
-:::warning[Responsible Use Warning]
-The TV-B-Gone feature is intended for ethical and personal use only.  
-Turning off TVs in public or private spaces without permission may violate rules or laws.  
-Please use this feature responsibly.
+:::warning[Use with permission]
+Only run TV-B-Gone where you have permission to turn off the display.
 :::
