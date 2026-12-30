@@ -85,7 +85,8 @@ Use `--oui-db <path>` or `--company-db <path>` to point `manage`, `wifi`, or `bl
 
 1. [Install](./install.md)
 2. [Quick start](./quickstart.md)
-3. Topic guides: [Wi-Fi](./wifi.md), [BLE](./ble.md), [Portal](./portal.md), [IR](./ir.md), [Files](./files.md), [Firmware](./flash.md), [CTF](./ctf.md), [Rust library](./library.md), [FAQ](./faq.md).
+3. [Updating](/docs/basics/updating) if the Nano is below firmware 1.2.0 or on-device OTA cannot run
+4. Topic guides: [Wi-Fi](./wifi.md), [BLE](./ble.md), [Portal](./portal.md), [IR](./ir.md), [Files](./files.md), [Firmware](./flash.md), [CTF](./ctf.md), [Rust library](./library.md), [FAQ](./faq.md).
 
 Flag-level documentation remains `infishark <command> --help` and the open SDK source.
 

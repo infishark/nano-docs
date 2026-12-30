@@ -27,6 +27,14 @@ infishark device info
 infishark device status
 ```
 
+If firmware is older than 1.2.0, or on-device OTA cannot run, flash over USB first:
+
+```sh
+infishark flash latest
+```
+
+See [Updating](/docs/basics/updating) if the CLI reports that an Espressif port is present but not responding.
+
 ## 2. Scan the air
 
 ```bash
