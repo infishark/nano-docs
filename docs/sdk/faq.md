@@ -26,6 +26,10 @@ Wi-Fi adapter and BLE HID bridge expect Linux (tun, evdev, hidraw, and root). Ot
 
 No. Association gives the Nano its own keys and group keys for that BSS. Other stations' pairwise traffic remains protected. For password auditing, use `wifi handshake` and hashcat on the host.
 
+## How do I update firmware from a computer?
+
+Install the CLI ([Install](./install.md)), plug the Nano in over USB-C, and run `infishark flash latest`. Leave the cable connected until the flash finishes. If the CLI reports `Espressif port(s) present but not responding`, hold the left button while plugging the Nano in, then run `infishark flash setup`. See [Updating](/docs/basics/updating) for the full procedure.
+
 ## Where is the full flag list?
 
 ```bash

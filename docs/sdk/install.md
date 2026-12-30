@@ -49,6 +49,18 @@ infishark ports --json
 
 If no device appears, try another data cable or USB port, and verify the OS exposes a serial CDC device. You can also enter the interactive shell with `infishark` and run `ports` and `select`.
 
+If the CLI reports `Espressif port(s) present but not responding`, plug the Nano in while holding the left button so it starts boot mode with the screen off, then run `infishark flash setup`. Setup firmware includes working OTA updates. See [Updating](/docs/basics/updating) for the full USB flash procedure.
+
+## Update firmware over USB
+
+When on-device OTA is broken or the Nano is below firmware 1.2.0, flash from the same machine after the CLI is installed:
+
+```sh
+infishark flash latest
+```
+
+Plug the Nano in over USB-C, close other apps that might hold the port, and leave the cable connected until the flash finishes. The Nano should reboot onto the new firmware. Confirm with `infishark device info`.
+
 ## Force a port
 
 ```sh

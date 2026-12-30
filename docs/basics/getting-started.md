@@ -35,7 +35,7 @@ Pick Yes on the multi-device prompt if you have more than one Nano:
 
 ### Older setup firmware
 
-Some shipped Nanos use the older captive portal setup flow. If pressing a button after boot starts a Wi-Fi access point instead of showing a network picker on screen, you can either finish setup through that portal or re-flash the latest setup firmware from [flasher.infishark.com](https://flasher.infishark.com) and start again.
+Some shipped Nanos use the older captive portal setup flow. If pressing a button after boot starts a Wi-Fi access point instead of showing a network picker on screen, you can finish setup through that portal, or re-flash the latest setup firmware with `infishark flash setup` ([Updating](/docs/basics/updating)) or [flasher.infishark.com](https://flasher.infishark.com) and start again.
 
 #### Captive portal setup (older firmware)
 

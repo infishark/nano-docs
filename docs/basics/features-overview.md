@@ -82,4 +82,5 @@ Connect the Nano over USB to script Wi-Fi and BLE recon, capture handshakes, run
 - **Transfer portal**: upload DuckyScript, text, portal HTML, Wi-Fi CSVs, `.ir` remotes, and custom boot splash images, or export backups and captures ([guide](/docs/settings))
 - **Boot App**: boot directly into one of 15 screens, or hold [S] at power-on to force the main menu ([guide](/docs/misc/home-layouts))
 - **Auto updates**: check for and install signed firmware updates over Wi-Fi ([guide](/docs/basics/updating))
+- **USB updates**: flash the latest firmware from a computer with `infishark flash latest` ([guide](/docs/basics/updating))
 - **Web flasher**: install or recover setup firmware from a browser at [flasher.infishark.com](https://flasher.infishark.com)
